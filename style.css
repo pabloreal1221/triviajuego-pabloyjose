@@ -1,0 +1,193 @@
+/* Paleta de colores ajustada para el look & feel exacto de la imagen */
+:root {
+    --color-bg-main: #201a1d;       /* Fondo más profundo, casi negro pero con un matiz */
+    --color-bg-container: #2b2327;  /* Fondo de la caja principal, ligeramente más claro */
+    --color-gold: #c2a05d;         /* Dorado específico de la imagen */
+    --color-gold-text: #e0cd91;    /* Dorado más claro para texto resaltado/hover */
+    --color-border-dark: #40363a;  /* Gris oscuro para elementos internos */
+    --color-button-normal: #383034; /* Gris oscuro para el cuerpo de los botones */
+    --color-button-hover: #4d4448;  /* Gris más claro al pasar el ratón */
+    --color-correct: #388e3c;       /* Verde vibrante para correcto */
+    --color-incorrect: #d32f2f;     /* Rojo fuerte para incorrecto */
+    --color-text-light: #e0e0e0;    /* Blanco roto para el texto general */
+    --color-text-dark: #0f0b0d;     /* Negro para texto sobre dorado */
+}
+
+body {
+    font-family: 'Open Sans', sans-serif; /* Fuente general, 'Cinzel' para títulos */
+    background-color: var(--color-bg-main);
+    color: var(--color-text-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    /* Patrón de fondo sutil con degradados más cercanos al estilo de la imagen */
+    background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), 
+                      radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 20px 20px; /* Tamaño del patrón */
+    background-position: 0 0, 10px 10px; /* Desplazamiento para el patrón de puntos */
+}
+
+.trivia-container {
+    background-color: var(--color-bg-container);
+    padding: 30px;
+    border-radius: 12px; /* Ligeramente menos redondeado */
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.9); /* Sombra más pronunciada */
+    width: 90%;
+    max-width: 600px; /* Ancho ajustado para parecerse más a la imagen */
+    text-align: center;
+    border: 2px solid var(--color-gold); /* Borde dorado más fino pero definido */
+    box-sizing: border-box; /* Asegura que el padding y el borde no aumenten el ancho */
+}
+
+h1 {
+    font-family: 'Cinzel', serif; /* Fuente más elegante para el título */
+    color: var(--color-gold);
+    margin-bottom: 25px;
+    font-size: 1.8em; /* Título un poco más pequeño */
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* MARCADOR DE PUNTUACIÓN */
+#score-area {
+    font-size: 0.9em;
+    margin-bottom: 20px;
+    padding: 5px;
+    color: #ccc;
+    font-weight: normal;
+}
+
+#score {
+    display: block;
+    font-family: 'Cinzel', serif; /* Fuente para la puntuación */
+    font-size: 2.8em; /* Tamaño de la puntuación */
+    color: var(--color-gold-text); /* Color dorado claro para el número */
+    font-weight: bold;
+    background-color: var(--color-border-dark); /* Fondo oscuro */
+    padding: 10px 10px; /* Padding más compacto */
+    border-radius: 6px; /* Menos redondeado */
+    margin-top: 5px;
+    border: 1px solid var(--color-gold); /* Borde dorado fino */
+    box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.7); /* Sombra interna para profundidad */
+}
+
+/* ESTILOS DEL TEMPORIZADOR */
+#timer-bar-container {
+    height: 12px; /* Barra más delgada */
+    width: 100%;
+    background-color: var(--color-border-dark);
+    border-radius: 3px; /* Más sutil */
+    margin-bottom: 25px;
+    overflow: hidden;
+    border: 1px solid var(--color-gold);
+}
+
+#timer-bar {
+    height: 100%;
+    width: 100%;
+    background-color: var(--color-correct);
+    border-radius: 3px;
+}
+
+/* ÁREA DE PREGUNTA */
+#question-area {
+    background-color: var(--color-button-normal);
+    padding: 20px; /* Padding ajustado */
+    border-radius: 8px; /* Menos redondeado */
+    margin-bottom: 25px;
+    border: 1px solid var(--color-border-dark);
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5); /* Sombra interna */
+}
+
+#question-text {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 1.2em; /* Tamaño de pregunta más legible */
+    margin: 0;
+    color: var(--color-text-light);
+    line-height: 1.5;
+}
+
+/* BOTONES DE OPCIONES */
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px; /* Espacio entre botones */
+    margin-bottom: 25px;
+}
+
+.option-btn {
+    background-color: var(--color-button-normal);
+    color: var(--color-text-light);
+    padding: 15px; /* Padding ajustado */
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 1em; /* Tamaño de texto de botón */
+    transition: background-color 0.2s ease, box-shadow 0.2s ease; /* Transición de sombra */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--color-gold); /* Borde dorado fino */
+}
+
+.option-btn:hover:not(:disabled) {
+    background-color: var(--color-button-hover);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6); /* Sombra más pronunciada al pasar el ratón */
+    transform: translateY(-1px); /* Efecto de elevación sutil */
+}
+
+.option-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+    background-color: var(--color-button-normal); /* Fondo normal pero con menor opacidad */
+}
+
+/* RETROALIMENTACIÓN */
+.correct {
+    background-color: var(--color-correct) !important;
+    color: white !important;
+    border-color: #a5d6a7 !important; /* Borde más claro */
+    box-shadow: 0 0 12px rgba(56, 142, 60, 0.8) !important; /* Resplandor verde */
+}
+
+.incorrect {
+    background-color: var(--color-incorrect) !important;
+    color: white !important;
+    border-color: #ef9a9a !important; /* Borde más claro */
+    box-shadow: 0 0 12px rgba(211, 47, 47, 0.8) !important; /* Resplandor rojo */
+}
+
+/* ÁREA DE CONTROLES (MENSAJE Y BOTONES) */
+.control-area {
+    margin-top: 25px;
+}
+
+/* BOTONES DE CONTROL (Siguiente, Reiniciar) */
+#next-btn, #restart-btn {
+    background-color: var(--color-gold);
+    color: var(--color-text-dark); /* Texto oscuro sobre el dorado */
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 1.1em;
+    font-weight: bold;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+    margin: 0 8px; /* Espacio entre los botones */
+}
+
+#next-btn:hover, #restart-btn:hover {
+    background-color: var(--color-gold-text);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.7);
+    transform: translateY(-1px);
+}
+
+#result-message {
+    font-family: 'Open Sans', sans-serif;
+    font-weight: bold;
+    margin-bottom: 20px; /* Más margen para separar de los botones */
+    font-size: 1.1em;
+    color: var(--color-gold-text);
+    min-height: 1.5em; /* Para evitar que el layout salte al aparecer el mensaje */
+}

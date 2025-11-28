@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trivia de Game of Thrones (Dorado y Negro)</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="trivia-container">
+        <h1>🗡️ Trivia de Game of Thrones 🐲</h1>
+        
+        <div id="score-area">
+            Puntuación: <span id="score">0</span>
+        </div>
+
+        <div id="timer-bar-container">
+            <div id="timer-bar"></div>
+        </div>
+
+        <div id="question-area">
+            <p id="question-text">Cargando pregunta...</p>
+        </div>
+
+        <div id="options-area" class="options-grid">
+            </div>
+
+        <div class="control-area">
+            <div id="result-message"></div>
+            <button id="next-btn" style="display:none;">Siguiente Pregunta</button>
+            <button id="restart-btn" style="display:none;">Jugar de Nuevo</button>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
